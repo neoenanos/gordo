@@ -113,7 +113,7 @@ RENAME_CHAPTERS = rename -f 's/ /_/g' chapters/*
 
 all:	book
 
-book:	split epub html blank-pdf pdf docx booklet clean-tmp
+book:	split epub html blank-pdf pdf docx booklet booklet-crops cover clean-tmp
 
 clean:
 	$(RMDIR_CMD) $(BUILD)
@@ -211,3 +211,6 @@ split:
 	@echo "Done."
 
 endif
+
+BOOKLET_FLAGS = --short-edge
+include extras.mk
